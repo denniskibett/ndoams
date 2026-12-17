@@ -363,11 +363,11 @@
                     <div class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
                         <div>
                             <h4 class="text-sm font-medium text-gray-800 dark:text-white">Two-Factor Authentication</h4>
-                            <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Require 2FA for admin login</p>
+                            <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Staff two-step sign-in is always on (set STAFF_TWO_FACTOR in .env). This switch no longer does anything.</p>
                         </div>
                         <label class="relative inline-flex items-center cursor-pointer">
                             <input type="hidden" name="two_factor_auth" value="0">
-                            <input type="checkbox" name="two_factor_auth" value="1" 
+                            <input type="checkbox" name="two_factor_auth" disabled value="1" 
                                    class="sr-only peer" 
                                    {{ old('two_factor_auth', $system->settings['security']['two_factor_auth'] ?? false) ? 'checked' : '' }}>
                             <div class="w-11 h-6 bg-gray-200 peer-focus:ring-2 peer-focus:ring-primary rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>

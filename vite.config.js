@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
 import path from 'path';
@@ -10,6 +11,10 @@ export default defineConfig({
                 'resources/js/app.js',
                 'resources/js/index.js',
                 'resources/js/bootstrap.js',
+                // the sign-in, register and dashboard layouts load every file under resources/js/components (@vite($components))
+                ...readdirSync('resources/js/components', { recursive: true })
+                    .filter((f) => f.endsWith('.js'))
+                    .map((f) => 'resources/js/components/' + f.split('\\').join('/')),
             ],
             refresh: true,
             outDir: 'public/build',

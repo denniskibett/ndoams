@@ -19,7 +19,7 @@
 
     <!-- Auto-load all JS components -->
     @php
-        $components = array_diff(scandir(resource_path('js/components')), array('..', '.'));
+        $components = array_values(array_filter(scandir(resource_path('js/components')), fn ($f) => str_ends_with($f, '.js')));
     @endphp
     @foreach ($components as $component)
         @vite(['resources/js/components/' . $component])
