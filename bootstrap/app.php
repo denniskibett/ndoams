@@ -11,7 +11,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Staff sign in in two steps: authenticator app code once per sign-in (App\Support\TwoFactor).
+        $middleware->appendToGroup('web', \App\Http\Middleware\StaffTwoFactor::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

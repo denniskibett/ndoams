@@ -98,7 +98,8 @@ class SystemController extends Controller
 
         // Update security settings
         $settings['security'] = [
-            'two_factor_auth' => $request->boolean('two_factor_auth'),
+            // two_factor_auth retired: staff two-step sign-in is controlled by STAFF_TWO_FACTOR (config/security.php)
+            'two_factor_auth' => false,
             'login_attempts' => $request->input('login_attempts', 5),
             'session_timeout' => $request->input('session_timeout', 30),
             'password_expiry' => $request->input('password_expiry', 90),

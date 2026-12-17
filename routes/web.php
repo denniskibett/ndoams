@@ -15,6 +15,7 @@ use App\Http\Controllers\EarningsController;
 use App\Http\Controllers\Admin\SystemController;
 use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\Auth\PasswordController;
+use App\Http\Controllers\Auth\TwoFactorController;
 use App\Models\Marriage;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
@@ -39,6 +40,14 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/set-password', [PasswordController::class, 'showSetPasswordForm'])->name('password.set-form');
     Route::post('/set-password', [PasswordController::class, 'set'])->name('password.set');
+
+    // -------- STAFF TWO-STEP SIGN-IN --------
+    Route::get('/two-factor/setup', [TwoFactorController::class, 'setup'])->name('two-factor.setup');
+    Route::post('/two-factor/setup', [TwoFactorController::class, 'confirm'])->middleware('throttle:10,1')->name('two-factor.confirm');
+    Route::get('/two-factor', [TwoFactorController::class, 'challenge'])->name('two-factor.challenge');
+    Route::post('/two-factor-challenge', [TwoFactorController::class, 'verify'])->middleware('throttle:10,1')->name('two-factor.verify');
+    Route::post('/two-factor/send', [TwoFactorController::class, 'send'])->middleware('throttle:3,10')->name('two-factor.send');
+    Route::post('/users/{user}/two-factor/reset', [TwoFactorController::class, 'reset'])->name('two-factor.reset');
 
     // -------- PROFILE ROUTES --------
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');

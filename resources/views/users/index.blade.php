@@ -22,6 +22,7 @@
                     <th class="px-5 py-3">Email</th>
                     <th class="px-5 py-3">Joined</th>
                     <th class="px-5 py-3">Role</th>
+                    <th class="px-5 py-3">Two-step</th>
                 </tr>
             </thead>
             <tbody class="text-gray-900 dark:text-white">
@@ -43,6 +44,20 @@
                                 <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded">Save</button>
                             @endunless
                         </form>
+                    </td>
+                    <td class="px-5 py-3">
+                        @if($u->two_factor_confirmed_at)
+                            <span class="text-green-700">On</span>
+                            @unless($u->is(auth()->user()))
+                                <form method="POST" action="{{ route('two-factor.reset', $u) }}" class="inline ml-2"
+                                      onsubmit="return confirm('Reset two-step sign-in for {{ e($u->name) }}? They will set it up again at their next sign-in.')">
+                                    @csrf
+                                    <button type="submit" class="text-blue-600 hover:underline">Reset</button>
+                                </form>
+                            @endunless
+                        @else
+                            <span class="text-gray-500">Off</span>
+                        @endif
                     </td>
                 </tr>
                 @endforeach

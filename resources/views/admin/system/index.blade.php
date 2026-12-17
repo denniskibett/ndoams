@@ -691,11 +691,11 @@ function diagnoseForm() {
                                     </div>
                                     <div class="ml-4">
                                         <h4 class="text-sm font-medium text-gray-800 dark:text-white">Two-Factor Authentication</h4>
-                                        <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Require 2FA for admin login</p>
+                                        <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Staff two-step sign-in is always on (set STAFF_TWO_FACTOR in .env). This switch no longer does anything.</p>
                                     </div>
                                 </div>
                                 <label class="relative inline-flex items-center cursor-pointer">
-                                    <input type="checkbox" name="two_factor_auth" value="1" 
+                                    <input type="checkbox" name="two_factor_auth" disabled value="1" 
                                            class="sr-only peer" 
                                            {{ old('two_factor_auth', $system->settings['security']['two_factor_auth'] ?? false) ? 'checked' : '' }}>
                                     <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary-500 dark:peer-focus:ring-primary-600 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary-600"></div>
